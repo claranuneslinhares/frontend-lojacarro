@@ -1,1 +1,326 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #172334;
+  background: #f4f6fa;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #dce3ed;
+}
+
+nav,
+.nav-links,
+.acoes,
+.titulo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+nav {
+  justify-content: space-between;
+  min-height: 84px;
+  padding-block: 1rem;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #1460d2;
+}
+
+a {
+  color: #1555ab;
+  text-underline-offset: 4px;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+main {
+  min-height: 75vh;
+  padding-block: 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.hero {
+  background: #132b4b;
+  color: white;
+  border-radius: 20px;
+  padding: clamp(2rem, 6vw, 5rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  margin-block: 1.3rem;
+}
+
+.hero .botao {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+button,
+.botao {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  background: #155ed0;
+  color: white;
+  padding: 0.85rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.secundario {
+  background: #e7edf7;
+  color: #172334;
+}
+
+.perigo {
+  background: #a52a33;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid #aebdd0;
+  border-radius: 7px;
+  background: white;
+  color: #172334;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #86b5ff;
+  outline-offset: 3px;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) auto;
+  gap: 0.7rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+
+.filtros label {
+  margin: 0;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card,
+.caixa-auth {
+  background: white;
+  border: 1px solid #dce3ed;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.3rem;
+}
+
+.card-body h2 {
+  margin-top: 0;
+}
+
+.card-body strong,
+.preco {
+  font-size: 1.6rem;
+  color: #1555ab;
+  font-weight: 700;
+}
+
+.caixa-auth {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+.caixa-auth button {
+  width: 100%;
+}
+
+.erro,
+.sucesso {
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.erro {
+  background: #ffe8e9;
+  color: #8f1826;
+}
+
+.sucesso {
+  background: #e2f4e9;
+  color: #155a35;
+}
+
+.detalhes {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.foto-grande {
+  width: 100%;
+  border-radius: 12px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.descricao {
+  white-space: pre-wrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.3rem;
+}
+
+.titulo-acoes {
+  justify-content: space-between;
+}
+
+.tabela {
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 1rem;
+  border-bottom: 1px solid #e0e6ef;
+}
+
+footer {
+  padding-block: 2rem;
+  color: #526174;
+}
+
+@media (max-width: 900px) {
+  .filtros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detalhes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .grade,
+  .form-grid,
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    gap: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  nav {
+    align-items: flex-start;
+  }
+}
