@@ -4,13 +4,22 @@ import { Detalhes } from './pages/detalhes';
 import { Autenticacao } from './pages/autenticacao';
 import { Painel } from './pages/painel';
 import { VeiculoForm } from './pages/veiculo-form';
-import { equipeGuard } from './core/sessao';
+import { Agendar } from './pages/agendar';
+import { Agendamentos } from './pages/agendamentos';
+import {
+  equipeGuard,
+  inicioGuard,
+  loginGuard,
+  clienteGuard,
+  gerenteGuard
+} from './core/sessao';
 
 export const routes: Routes = [
   {
     path: '',
     component: Catalogo,
-    data: { inicio: true }
+    data: { inicio: true },
+    canActivate: [inicioGuard]
   },
   {
     path: 'veiculos',
@@ -22,7 +31,8 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    component: Autenticacao
+    component: Autenticacao,
+    canActivate: [loginGuard]
   },
   {
     path: 'cadastro',
@@ -43,6 +53,22 @@ export const routes: Routes = [
     path: 'admin/editar/:id',
     component: VeiculoForm,
     canActivate: [equipeGuard]
+  },
+  {
+    path: 'agendar/:id',
+    component: Agendar,
+    canActivate: [clienteGuard]
+  },
+  {
+    path: 'meus-agendamentos',
+    component: Agendamentos,
+    canActivate: [clienteGuard]
+  },
+  {
+    path: 'admin/agendamentos',
+    component: Agendamentos,
+    canActivate: [gerenteGuard],
+    data: { gestao: true }
   },
   {
     path: '**',

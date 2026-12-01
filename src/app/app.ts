@@ -20,7 +20,19 @@ import { Sessao } from './core/sessao';
           <a routerLink="/veiculos">Veículos</a>
 
           @if (sessao.equipe()) {
-            <a routerLink="/admin">Gerenciar</a>
+            <a routerLink="/admin">Painel administrativo</a>
+          }
+
+          @if (sessao.usuario()?.papel === 'GERENTE') {
+            <a routerLink="/admin/agendamentos">
+              Agendamentos
+            </a>
+          }
+
+          @if (sessao.usuario()?.papel === 'CLIENTE') {
+            <a routerLink="/meus-agendamentos">
+              Meus agendamentos
+            </a>
           }
 
           @if (sessao.usuario(); as usuario) {

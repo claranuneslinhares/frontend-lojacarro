@@ -152,15 +152,17 @@ export class Autenticacao {
           const retorno =
             this.route.snapshot.queryParamMap.get('retorno');
 
-          this.router.navigateByUrl(
-            this.sessao.equipe()
-              ? (
-                  retorno?.startsWith('/admin')
-                    ? retorno
-                    : '/admin'
-                )
-              : '/veiculos'
-          );
+          if (this.sessao.equipe()) {
+            this.router.navigateByUrl(
+              retorno?.startsWith('/admin') ? retorno : '/admin'
+            );
+          } else {
+            this.router.navigateByUrl(
+              /^\/agendar\/\d+$/.test(retorno || '')
+                ? retorno!
+                : '/veiculos'
+            );
+          }
         },
         error: erro => this.erro.set(mensagemErro(erro))
       });

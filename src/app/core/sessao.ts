@@ -2,8 +2,8 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpInterceptorFn } from '@angular/common/http';
 import { CanActivateFn, Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
+import { AGENDA_URL } from './agenda-api';
 import {
-  AUTH_URL,
   CARROS_URL,
   LoginResponse,
   Usuario
@@ -99,14 +99,69 @@ export const equipeGuard: CanActivateFn = (_, state) => {
       );
 };
 
+export const loginGuard: CanActivateFn = () => {
+  const sessao = inject(Sessao);
+  const router = inject(Router);
+
+  return sessao.usuario()
+    ? router.createUrlTree([
+        sessao.equipe() ? '/admin' : '/veiculos'
+      ])
+    : true;
+};
+
+export const inicioGuard: CanActivateFn = () => {
+  const sessao = inject(Sessao);
+
+  return sessao.equipe()
+    ? inject(Router).createUrlTree(['/admin'])
+    : true;
+};
+
+export const clienteGuard: CanActivateFn = (_, state) => {
+  const sessao = inject(Sessao);
+  const router = inject(Router);
+
+  if (sessao.usuario()?.papel === 'CLIENTE') {
+    return true;
+  }
+
+  return sessao.usuario()
+    ? router.createUrlTree(['/admin'])
+    : router.createUrlTree(
+        ['/login'],
+        { queryParams: { retorno: state.url } }
+      );
+};
+
+export const gerenteGuard: CanActivateFn = (_, state) => {
+  const sessao = inject(Sessao);
+  const router = inject(Router);
+
+  if (sessao.usuario()?.papel === 'GERENTE') {
+    return true;
+  }
+
+  return sessao.usuario()
+    ? router.createUrlTree(['/'])
+    : router.createUrlTree(
+        ['/login'],
+        { queryParams: { retorno: state.url } }
+      );
+};
+
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const sessao = inject(Sessao);
   const router = inject(Router);
 
-  const protegida = req.url.startsWith(CARROS_URL + '/carro/')
-    && (
-      req.method !== 'GET'
-      || req.url === CARROS_URL + '/carro/gestao'
+  const protegida =
+    req.url.startsWith(AGENDA_URL + '/testdrive')
+    || (
+      req.url.startsWith(CARROS_URL + '/carro/')
+      && (
+        req.method !== 'GET'
+        || req.url === CARROS_URL + '/carro/gestao'
+      )
     );
 
   const token = sessao.token();

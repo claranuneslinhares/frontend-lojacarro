@@ -3,6 +3,7 @@ import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { Api, Carro, mensagemErro } from '../core/api';
+import { Sessao } from '../core/sessao';
 
 @Component({
   selector: 'app-detalhes',
@@ -54,6 +55,15 @@ import { Api, Carro, mensagemErro } from '../core/api';
             <dd>{{ item.situacao }}</dd>
           </dl>
 
+          @if (
+            !sessao.usuario()
+            || sessao.usuario()?.papel === 'CLIENTE'
+          ) {
+            <a class="botao" [routerLink]="['/agendar', item.id]">
+              Agendar test drive
+            </a>
+          }
+
           <h2>Sobre o veículo</h2>
           <p class="descricao">{{ item.descricao }}</p>
         </div>
@@ -63,6 +73,8 @@ import { Api, Carro, mensagemErro } from '../core/api';
 })
 export class Detalhes {
   api = inject(Api);
+  sessao = inject(Sessao);
+
   carro = signal<Carro | null>(null);
   carregando = signal(true);
   erro = signal('');
