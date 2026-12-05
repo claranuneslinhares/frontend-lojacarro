@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 
-export const AGENDA_URL = 'http://localhost:8083';
+export const AGENDA_URL = '/api/agenda';
 
 export interface Agendamento {
   id: number;
